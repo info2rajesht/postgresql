@@ -1,0 +1,27 @@
+-- Create Employee Table
+CREATE TABLE emp (
+    emp_id SERIAL PRIMARY KEY,
+    emp_name VARCHAR(100) NOT NULL,
+    department VARCHAR(50),
+    designation VARCHAR(50),
+    salary NUMERIC(10,2),
+    hire_date DATE,
+    email VARCHAR(100)
+);
+
+-- Insert 100 Records
+INSERT INTO emp (emp_name, department, designation, salary, hire_date, email)
+SELECT
+    'Employee_' || gs,
+    (ARRAY['HR','IT','Finance','Sales','Marketing'])[floor(random()*5 + 1)],
+    (ARRAY['Manager','Analyst','Developer','Engineer','Executive'])[floor(random()*5 + 1)],
+    round((30000 + random()*120000)::numeric, 2),
+    CURRENT_DATE - (floor(random()*3650)::int),
+    'employee' || gs || '@company.com'
+FROM generate_series(1,100) gs;
+
+-- Verify Records
+SELECT * FROM emp;
+
+-- Count Records
+SELECT COUNT(*) FROM emp;
